@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}MRI Analysis{% endblock %}
+{% block content %}
+<h2>MRI Image Description</h2>
+<p>Upload a PNG, JPG or JPEG (max {{ max_mb }} MB). Images are processed for educational demonstration only and must not contain identifiable patient information. A general-purpose AI model is not a validated diagnostic tool.</p>
+<div class="row g-4"><div class="col-lg-5"><div class="card p-4">
+<div class="dropzone"><input type="file" id="file" class="form-control" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+<div id="previewBox" class="d-none mt-3"><img id="preview" alt="Preview"><p class="small mt-2 mb-1" id="fname"></p>
+<button class="btn btn-outline-danger btn-sm" id="remove"><i class="bi bi-x-circle"></i> Remove image</button></div></div>
+<button class="btn btn-primary mt-3" id="analyze"><span class="spinner-border spinner-border-sm d-none"></span> Analyze Image</button>
+</div></div>
+<div class="col-lg-7"><div class="card p-4"><h5>Educational explanation</h5><div id="out" class="text-body-secondary">Results will appear here.</div>
+<button class="btn btn-outline-primary btn-sm mt-3 d-none" id="copy"><i class="bi bi-clipboard"></i> Copy</button></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/mri_analysis.js') }}"></script>{% endblock %}

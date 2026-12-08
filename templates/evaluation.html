@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Evaluation{% endblock %}
+{% block content %}
+<h2>Evaluation</h2>
+<p class="text-body-secondary">Scores are subjective ratings from an educational prototype. They do not show that any technique is medically more accurate. Rate responses in the Prompt Playground, then view results here.</p>
+<div class="card p-4 mb-4"><h5>Average score per technique (1-5)</h5><canvas id="chart" height="110"></canvas><div id="empty" class="text-body-secondary d-none">No ratings yet. Generate a response in the Prompt Playground and save a rating.</div></div>
+<div class="card p-4"><h5>Saved ratings</h5><div class="table-responsive"><table class="table align-middle" id="tbl"><thead><tr><th>ID</th><th>Technique</th><th>Input</th><th>Acc</th><th>Clar</th><th>Comp</th><th>Rel</th><th>Eff</th><th>Avg</th><th>Time</th></tr></thead><tbody></tbody></table></div></div>
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script><script>const LABELS={{ labels|tojson }};</script><script src="{{ url_for('static', filename='js/evaluation.js') }}"></script>{% endblock %}

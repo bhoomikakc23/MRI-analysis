@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Report Explanation{% endblock %}
+{% block content %}
+<h2>MRI Report Explanation</h2><p>Paste a <strong>fictional</strong> sample report. The assistant explains only what the text says.</p>
+<div class="row g-4"><div class="col-lg-6"><div class="card p-4">
+<div class="mb-2">{% for s in samples %}<button class="btn btn-outline-primary btn-sm me-1 mb-1 sample" data-i="{{ loop.index0 }}">{{ s.title }}</button>{% endfor %}</div>
+<textarea id="report" class="form-control mb-3" rows="9" maxlength="6000" placeholder="Paste a fictional MRI report here..."></textarea>
+<select id="style" class="form-select mb-3">{% for k, v in styles.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+<div><button class="btn btn-primary" id="explain"><span class="spinner-border spinner-border-sm d-none"></span> Explain Report</button>
+<button class="btn btn-outline-secondary" id="clear">Clear</button></div></div></div>
+<div class="col-lg-6"><div class="card p-4"><h5>Explanation</h5><div id="out" class="text-body-secondary">Results will appear here.</div>
+<button class="btn btn-outline-primary btn-sm mt-3 d-none" id="copy"><i class="bi bi-clipboard"></i> Copy explanation</button></div></div></div>
+{% endblock %}
+{% block scripts %}<script>const SAMPLES={{ samples|tojson }};</script><script src="{{ url_for('static', filename='js/report_explanation.js') }}"></script>{% endblock %}

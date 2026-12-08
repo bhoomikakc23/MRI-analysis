@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero text-center">
+<img src="{{ url_for('static', filename='images/logo.svg') }}" width="80" alt="BrainMRI Assist logo" class="mb-3">
+<h1>BrainMRI Assist</h1><p class="lead">Making Brain MRI Information Easier to Understand.</p>
+<p class="mx-auto" style="max-width:700px">BrainMRI Assist is an educational healthcare application that demonstrates how prompt engineering and Generative AI can help users understand MRI-related information through structured explanations and interactive demonstrations.</p>
+<a href="/mri-analysis" class="btn btn-primary btn-lg">Start Analysis</a></section>
+<div class="row g-4">
+{% for href, icon, title, text in [('/mri-analysis','file-earmark-medical','MRI Image Description','Upload an educational MRI image and get a general, non-diagnostic description.'),('/report-explanation','clipboard2-pulse','MRI Report Explanation','Paste a fictional sample report and get plain-language explanations.'),('/prompt-playground','terminal','Prompt Engineering Playground','Compare zero-shot, few-shot, role-based and structured prompts side by side.')] %}
+<div class="col-md-4"><a href="{{ href }}" class="text-decoration-none"><div class="card hover h-100 p-4"><i class="bi bi-{{ icon }} feature-icon"></i><h5 class="mt-2">{{ title }}</h5><p class="mb-0 text-body-secondary">{{ text }}</p></div></a></div>
+{% endfor %}</div>
+{% endblock %}
